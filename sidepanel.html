@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校友邦日志助手</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>校友邦日志助手</span>
+      </div>
+      <div id="page-status" class="status-pill status-idle">检测校友邦页面...</div>
+    </header>
+
+    <!-- 导航 Tab -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="queue">提交队列 <span id="badge-queue" class="badge">0</span></button>
+      <button class="nav-tab" data-tab="template">模板改写</button>
+      <button class="nav-tab" data-tab="import">批量导入</button>
+      <button class="nav-tab" data-tab="settings">API设置</button>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- Tab 1: 提交队列 -->
+      <section id="tab-queue" class="tab-panel active">
+        <div class="card compact-grid">
+          <div class="field">
+            <label>实习 ID (traineeId)</label>
+            <input id="cfg-traineeId" type="text" placeholder="打开新增页自动捕获" />
+          </div>
+          <div class="field">
+            <label>提交类型</label>
+            <select id="cfg-type">
+              <option value="1">日志 (type=1)</option>
+              <option value="2">周志 (type=2)</option>
+              <option value="3">月志 (type=3)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>执行方式</label>
+            <select id="cfg-actionMode">
+              <option value="fill_only">仅填入不提交</option>
+              <option value="draft">保存草稿箱（推荐测试）</option>
+              <option value="submit">正式提交</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>每篇间隔（秒）</label>
+            <input id="cfg-delaySec" type="number" min="2" max="120" value="6" />
+          </div>
+          <div class="field span-2">
+            <label>阅读权限</label>
+            <select id="cfg-readPermission">
+              <option value="keep">保持页面默认</option>
+              <option value="仅老师可见">仅老师可见</option>
+              <option value="仅老师和好友可见">仅老师和好友可见</option>
+              <option value="全网公开">全网公开</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="queue-toolbar">
+          <span id="queue-summary" class="muted">共 0 篇 · 待提交 0 · 已完成 0</span>
+          <div class="toolbar-actions">
+            <button id="btn-reset-failed" class="link-btn" title="将失败项重置为待提交">重试失败</button>
+            <button id="btn-export-queue" class="link-btn" title="导出队列为 JSON 备份">导出</button>
+            <button id="btn-clear-done" class="link-btn">清已完成</button>
+            <button id="btn-clear-all" class="link-btn danger-text">清空</button>
+          </div>
+        </div>
+
+        <div id="queue-list" class="queue-list"></div>
+      </section>
+
+      <!-- Tab 2: 模板 AI 改写 -->
+      <section id="tab-template" class="tab-panel">
+        <div class="card">
+          <div class="field-header">
+            <label>参考范文模板</label>
+            <button id="btn-load-tpl-file" class="link-btn">📂 导入 .txt / .md</button>
+            <input id="input-tpl-file" type="file" accept=".txt,.md" hidden />
+          </div>
+          <textarea
+            id="tpl-content"
+            rows="7"
+            placeholder="粘贴你写好的一篇日志/周志/月志范文模板，AI 会保留你的语气和结构，批量改写出不重复的多篇内容..."
+          ></textarea>
+        </div>
+
+        <div class="card compact-grid">
+          <div class="field">
+            <label>批量改写篇数</label>
+            <input id="tpl-count" type="number" min="1" max="60" value="5" />
+          </div>
+          <div class="field">
+            <label>起始序号（第N天/周/月）</label>
+            <input id="tpl-startIndex" type="number" min="1" max="300" value="1" />
+          </div>
+          <div class="field span-2">
+            <label>实习岗位 / 方向补充（可选）</label>
+            <input id="tpl-role" type="text" placeholder="如：前端开发实习生，负责 Vue 页面开发与接口联调" />
+          </div>
+          <div class="field span-2">
+            <label>改写要求（可选）</label>
+            <input id="tpl-rule" type="text" placeholder="如：每篇 300 字左右，结合不同工作细节，避免雷同" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-ai-generate" class="btn btn-primary">✨ 开始 AI 批量改写并加入队列</button>
+          <button id="btn-ai-stop" class="btn btn-danger" style="display:none;">停止生成</button>
+        </div>
+        <div id="ai-progress-text" class="hint-center"></div>
+      </section>
+
+      <!-- Tab 3: 批量导入多篇文案 -->
+      <section id="tab-import" class="tab-panel">
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-title">点击选择文件或拖拽到此处</div>
+          <div class="dropzone-sub">支持 .txt / .md（用 --- 分隔多篇）或 .json 数组文件</div>
+          <input id="input-import-file" type="file" accept=".txt,.md,.json" hidden />
+        </div>
+
+        <div class="card">
+          <div class="field-header">
+            <label>或直接粘贴几十天的内容</label>
+            <span id="import-preview-count" class="muted">识别到 0 篇</span>
+          </div>
+          <textarea
+            id="import-textarea"
+            rows="9"
+            placeholder="示例格式（每篇之间用单独一行 --- 分隔）：&#10;标题：第1天实习日志&#10;今天刚入职公司，熟悉了办公环境和团队成员...&#10;---&#10;标题：第2天实习日志&#10;今天开始拉取项目代码并配置本地开发环境..."
+          ></textarea>
+          <div class="hint">也支持 JSON 格式：<code>[{"title":"标题1","content":"正文1"}, ...]</code></div>
+        </div>
+
+        <button id="btn-import-confirm" class="btn btn-primary full-width">📥 解析并加入提交队列</button>
+      </section>
+
+      <!-- Tab 4: API 设置 -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="card">
+          <label class="section-label">快捷预设</label>
+          <div class="preset-group">
+            <button class="preset-btn" data-base="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+            <button class="preset-btn" data-base="https://api.moonshot.cn/v1" data-model="moonshot-v1-8k">Kimi</button>
+            <button class="preset-btn" data-base="https://api.siliconflow.cn/v1" data-model="Qwen/Qwen2.5-72B-Instruct">硅基流动</button>
+            <button class="preset-btn" data-base="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+          </div>
+
+          <div class="field">
+            <label>API BaseURL（OpenAI 兼容）</label>
+            <input id="api-base" type="text" placeholder="https://api.deepseek.com/v1" />
+          </div>
+          <div class="field">
+            <label>API Key</label>
+            <input id="api-key" type="password" placeholder="sk-..." />
+          </div>
+          <div class="field">
+            <label>模型名称 (Model)</label>
+            <input id="api-model" type="text" placeholder="deepseek-chat" />
+          </div>
+
+          <div class="action-row" style="margin-top:12px;">
+            <button id="btn-save-api" class="btn btn-primary">保存配置</button>
+            <button id="btn-test-api" class="btn btn-outline">测试连接</button>
+          </div>
+          <div id="api-test-msg" class="hint" style="margin-top:8px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部固定执行栏 -->
+    <footer class="footer">
+      <div id="status-bar" class="status-bar">就绪。建议首次先用「保存草稿箱」测试 1 篇。</div>
+      <div class="footer-actions">
+        <button id="btn-run-queue" class="btn btn-primary">▶ 开始依次提交</button>
+        <button id="btn-pause-queue" class="btn btn-danger" style="display:none;">⏸ 暂停提交</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div id="edit-modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>编辑内容</span>
+        <button id="modal-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>标题（1-40字）</label>
+          <input id="modal-title" type="text" maxlength="40" />
+        </div>
+        <div class="field">
+          <label>关联日期（可选，如 2026-10-26，留空则自动从标题识别）</label>
+          <input id="modal-date" type="text" placeholder="YYYY-MM-DD" />
+        </div>
+        <div class="field">
+          <label>正文</label>
+          <textarea id="modal-content" rows="9"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="btn btn-outline">取消</button>
+        <button id="modal-save" class="btn btn-primary">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

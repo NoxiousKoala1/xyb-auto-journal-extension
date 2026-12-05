@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "校友邦日志/周志/月志自动提交助手",
+  "version": "1.0.0",
+  "description": "简洁侧边栏管理：支持导入模板由 AI 批量改写，或上传多篇文案，自动依次提交校友邦网页端日志、周志、月志。",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.xybsyw.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开校友邦日志助手"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xybsyw.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

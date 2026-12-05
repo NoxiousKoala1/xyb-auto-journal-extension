@@ -1,0 +1,16 @@
+# 个人隐私日志目录（切勿提交到公开仓库）
+journals/
+
+# 打包产物
+dist/
+*.zip
+*.crx
+*.pem
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
