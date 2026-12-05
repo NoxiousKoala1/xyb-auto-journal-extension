@@ -32,13 +32,13 @@
 ## 安装方式
 
 ### 方式一：下载 Release 压缩包（推荐普通用户）
-1. 在本仓库右侧 **Releases** 页面下载最新的 `xyb-extension-v1.0.0.zip` 并解压到本地文件夹。
+1. 在本仓库 [Releases](https://github.com/NoxiousKoala1/xyb-auto-journal-extension/releases) 页面下载最新的 `xyb-extension-v1.0.0.zip` 并解压到本地文件夹。
 2. 打开 Chrome（`chrome://extensions/`）或 Edge（`edge://extensions/`）。
 3. 开启 **开发者模式**，点击 **加载已解压的扩展程序**，选择解压后的文件夹即可。
 
 ### 方式二：从源码加载（开发者 / 协作者）
 ```bash
-git clone <你的仓库地址>
+git clone https://github.com/NoxiousKoala1/xyb-auto-journal-extension.git
 ```
 在 Chrome / Edge 扩展管理页加载克隆下来的仓库根目录即可。修改代码后点击扩展卡片的 **🔄 重新加载** 并刷新校友邦页面即可生效。
 

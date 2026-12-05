@@ -32,13 +32,13 @@ A lightweight **Manifest V3 + Chrome/Edge Side Panel** browser extension for man
 ## Installation
 
 ### Option 1: From GitHub Releases (Recommended)
-1. Download the latest `xyb-extension-v1.0.0.zip` from the **Releases** section and extract it to a local folder.
+1. Download the latest `xyb-extension-v1.0.0.zip` from the [Releases](https://github.com/NoxiousKoala1/xyb-auto-journal-extension/releases) page and extract it to a local folder.
 2. Open Chrome (`chrome://extensions/`) or Edge (`edge://extensions/`).
 3. Enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
 
 ### Option 2: From Source (Developers / Collaborators)
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/NoxiousKoala1/xyb-auto-journal-extension.git
 ```
 Load the cloned repository root directory via **Load unpacked** in Chrome/Edge. After editing code, click **Reload** on the extension card and refresh the XiaoYouBang tab.
 
