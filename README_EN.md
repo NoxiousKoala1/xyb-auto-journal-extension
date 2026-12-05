@@ -88,6 +88,8 @@ Journal body content...
 ├── sidepanel.html         # Side panel markup
 ├── sidepanel.css          # Side panel styles
 ├── sidepanel.js           # Queue management, AI template rewriting, bulk import & settings
+├── icons/                 # Extension icons (16 / 48 / 128px)
+├── docs/images/           # UI preview screenshots
 ├── examples/              # Sanitized import format sample
 ├── LICENSE                # GNU GPL-3.0 License
 ├── README.md              # Chinese documentation

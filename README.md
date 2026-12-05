@@ -88,6 +88,8 @@ git clone https://github.com/NoxiousKoala1/xyb-auto-journal-extension.git
 ├── sidepanel.html         # 侧边栏界面结构
 ├── sidepanel.css          # 侧边栏样式
 ├── sidepanel.js           # 队列管理、模板 AI 改写、批量导入与配置逻辑
+├── icons/                 # 扩展图标 (16 / 48 / 128px)
+├── docs/images/           # 界面预览截图
 ├── examples/              # 脱敏导入格式示例
 ├── LICENSE                # GNU GPL-3.0 开源协议
 ├── README.md              # 中文说明文档
