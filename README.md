@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.0.0-2563eb?style=flat-square" alt="Version" />
-  <img src="https://img.shields.io/badge/Manifest-V3-10b981?style=flat-square" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/Browser-Chrome%20%7C%20Edge-f59e0b?style=flat-square" alt="Browser" />
-  <img src="https://img.shields.io/badge/License-GPL--3.0-red?style=flat-square" alt="License GPL-3.0" />
+  <img src="https://img.shields.io/badge/Version-v1.0.0-2563eb?style=flat" alt="Version" />
+  <img src="https://img.shields.io/badge/Manifest-V3-10b981?style=flat" alt="Manifest V3" />
+  <img src="https://img.shields.io/badge/Browser-Chrome%20%7C%20Edge-f59e0b?style=flat" alt="Browser" />
+  <img src="https://img.shields.io/badge/License-GPL--3.0-red?style=flat" alt="License GPL-3.0" />
 </p>
 
 一个基于 **Manifest V3 + Side Panel（原生侧边栏）** 的轻量浏览器扩展，用于在校友邦网页端（`www.xybsyw.com`）辅助管理、AI 模板改写与批量依次提交实习 **日志 / 周志 / 月志**。
