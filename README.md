@@ -15,6 +15,16 @@
 
 ---
 
+## 界面预览
+
+| 提交队列与一键依次执行 | 模板 AI 批量改写 |
+| :---: | :---: |
+| <img src="./docs/images/preview-queue.png" width="320" alt="提交队列" /> | <img src="./docs/images/preview-template.png" width="320" alt="模板AI改写" /> |
+| **多篇文案拖拽批量导入** | **OpenAI 兼容 API 快捷配置** |
+| <img src="./docs/images/preview-import.png" width="320" alt="批量导入" /> | <img src="./docs/images/preview-settings.png" width="320" alt="API设置" /> |
+
+---
+
 ## 核心功能
 
 - **原生侧边栏交互**：点击扩展图标即可在浏览器右侧滑出，不遮挡校友邦网页，支持任务队列本地持久化与随时暂停/继续。
@@ -50,8 +60,8 @@ git clone https://github.com/NoxiousKoala1/xyb-auto-journal-extension.git
 ```json
 [
   {
-    "title": "2026-10-26 实习日志：熟悉岗位与日常工作环境",
-    "date": "2026-10-26",
+    "title": "2025-03-03 实习日志：熟悉团队与日常工作流程",
+    "date": "2025-03-03",
     "content": "正文内容..."
   }
 ]
@@ -60,10 +70,10 @@ git clone https://github.com/NoxiousKoala1/xyb-auto-journal-extension.git
 ### 纯文本 / Markdown 格式
 每篇之间使用单独一行的 `---` 分隔，首行以 `标题：` 开头即可：
 ```text
-标题：2026-10-26 实习日志：熟悉岗位与日常工作环境
+标题：2025-03-03 实习日志：熟悉团队与日常工作流程
 正文内容...
 ---
-标题：2026-10-27 实习日志：参与基础业务实践
+标题：2025-03-04 实习日志：参与日常文档整理与协作
 正文内容...
 ```
 

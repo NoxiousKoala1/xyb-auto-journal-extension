@@ -15,6 +15,16 @@ A lightweight **Manifest V3 + Chrome/Edge Side Panel** browser extension for man
 
 ---
 
+## Screenshots
+
+| Submission Queue & Auto Run | Template AI Batch Rewriting |
+| :---: | :---: |
+| <img src="./docs/images/preview-queue.png" width="320" alt="Submission Queue" /> | <img src="./docs/images/preview-template.png" width="320" alt="AI Template Rewrite" /> |
+| **Bulk File Import (.txt / .md / .json)** | **OpenAI-Compatible API Presets** |
+| <img src="./docs/images/preview-import.png" width="320" alt="Bulk Import" /> | <img src="./docs/images/preview-settings.png" width="320" alt="API Settings" /> |
+
+---
+
 ## Key Features
 
 - **Clean Native Side Panel UI**: Opens cleanly alongside the XiaoYouBang web page without blocking page content. Supports persistent task queues, item editing, and pause/resume at any time.
@@ -50,8 +60,8 @@ Load the cloned repository root directory via **Load unpacked** in Chrome/Edge. 
 ```json
 [
   {
-    "title": "2026-10-26 Internship Log: Onboarding and Environment Setup",
-    "date": "2026-10-26",
+    "title": "2025-03-03 Internship Log: Onboarding and Workflow Overview",
+    "date": "2025-03-03",
     "content": "Journal body content..."
   }
 ]
@@ -60,10 +70,10 @@ Load the cloned repository root directory via **Load unpacked** in Chrome/Edge. 
 ### Plain Text / Markdown Format
 Separate multiple entries with `---` on a standalone line. Start the first line of each entry with `标题：` or `Title:`:
 ```text
-Title: 2026-10-26 Internship Log: Onboarding
+Title: 2025-03-03 Internship Log: Onboarding
 Journal body content...
 ---
-Title: 2026-10-27 Internship Log: Daily Tasks
+Title: 2025-03-04 Internship Log: Daily Tasks
 Journal body content...
 ```
 
